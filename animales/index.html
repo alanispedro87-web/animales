@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exploración Animal</title>
+
+<!-- FUENTE PRO -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 3.5em;
+    font-weight: 600;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 1.2em;
+    opacity: 0.8;
+}
+
+/* BOTÓN */
+.btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #00c3ff;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0099cc;
+}
+
+/* CONTENEDOR */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+/* TARJETAS */
+.card {
+    width: 300px;
+    margin: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: 0.4s;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+}
+
+/* IMAGEN */
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* TEXTO */
+.card-content {
+    padding: 20px;
+}
+
+.card-content h2 {
+    margin-bottom: 10px;
+}
+
+/* COLORES */
+.acuatico { border-top: 5px solid #00c3ff; }
+.terrestre { border-top: 5px solid #4CAF50; }
+.aereo { border-top: 5px solid #ff9800; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    opacity: 0.7;
+}
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Exploración Animal</h1>
+    <p>Descubre animales acuáticos, terrestres y aéreos en un solo lugar</p>
+    <button class="btn" onclick="scrollToCards()">Explorar</button>
+</section>
+
+<!-- TARJETAS -->
+<section class="container" id="cards">
+
+    <div class="card acuatico">
+        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5">
+        <div class="card-content">
+            <h2>Delfín 🐬</h2>
+            <p>El delfín es un mamífero marino altamente inteligente. Vive en grupos y se comunica con sonidos. Es conocido por su comportamiento amigable.</p>
+        </div>
+    </div>
+
+    <div class="card terrestre">
+        <img src="https://images.unsplash.com/photo-1552410260-0fd9b577afa6">
+        <div class="card-content">
+            <h2>León 🦁</h2>
+            <p>El león habita en África y es un depredador fuerte. Vive en manadas y es considerado el rey de la selva.</p>
+        </div>
+    </div>
+
+    <div class="card aereo">
+        <img src="https://images.unsplash.com/photo-1501706362039-c6e80948c0de">
+        <div class="card-content">
+            <h2>Águila 🦅</h2>
+            <p>El águila es un ave rapaz con gran visión. Vuela a grandes alturas y representa libertad y poder.</p>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>Proyecto escolar | Hecho por [Tu Nombre]</p>
+</footer>
+
+<script>
+// SCROLL SUAVE
+function scrollToCards() {
+    document.getElementById("cards").scrollIntoView({ behavior: "smooth" });
+}
+
+// ANIMACIÓN AL SCROLL
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if(top < trigger){
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
